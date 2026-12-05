@@ -1,31 +1,20 @@
-# WoW Forever Toolkit
+# WoW Forever Toolkit — version complète 0.5
 
-A bilingual (French/English), community-built toolkit for WoW Forever players.
+Projet communautaire statique bilingue (français/anglais), compatible GitHub Pages.
 
-## Current prototype
-- Responsive landing page
-- French / English language switch
-- Local character progress tracker (saved in the browser)
-- Planned module placeholders for talents, gear, leveling, professions and knowledge base
+## Contenu
+- `index.html` : page d'accueil et cartes des outils.
+- `style.css` : design responsive.
+- `app.js` : traduction FR/EN et suivi local du personnage.
+- `talents.html` : calculateur de talents Mage Givre WoW Forever, rangs, effets, prérequis, budget de points et lien de partage.
+- `bis.html` : guide d’équipement BiS Mage Givre niveau 45, adapté Alliance, avec alternatives et sources de butin.
+- `README.md` : documentation.
+- `LICENSE` : licence MIT pour le code du projet.
 
-## Run locally
-Open `index.html` in a modern browser. No build step or dependencies are required.
+## Publication GitHub Pages
+Décompresser l'archive et téléverser **tous les fichiers à la racine du dépôt** (`main`, `/ (root)`). Ne pas téléverser le dossier parent qui contient les fichiers : les fichiers doivent être directement visibles à la racine.
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository named `wow-forever-toolkit`.
-2. Upload the contents of this folder to the repository root.
-3. In repository Settings → Pages, choose **Deploy from a branch**, select `main` and `/ (root)`.
-4. Save and wait for GitHub Pages to publish the site.
+## Notes sur les données
+Les données du calculateur Frost sont basées sur les références publiques WoW Forever / MaxDPS consultées en décembre 2026. Vérifier les tooltips en jeu avant d'utiliser un build en raid ou en PvP : les données du serveur peuvent évoluer. Les icônes sont chargées depuis Wowhead et nécessitent une connexion Internet.
 
-## Data quality
-Do not add game statistics, item data, talent values, drop rates or claims unless they are verified for the exact WoW Forever version/ruleset. Record sources and dates for community-submitted data.
-
-## Contributing
-Issues and pull requests are welcome. Please include a source for factual game-data changes.
-
-## Disclaimer
-Unofficial fan-made community project. Not affiliated with or endorsed by Blizzard Entertainment.
-
-
-## Module expérimental — Calculateur de talents
-La page `talents.html` propose un prototype interactif de répartition de points pour le mage Givre, avec budget selon le niveau et lien de partage. La liste des talents est volontairement signalée comme non exhaustive et doit être vérifiée contre la version exacte de WoW Forever avant publication comme référence.
+Le suivi de personnage est stocké localement dans le navigateur via `localStorage`.

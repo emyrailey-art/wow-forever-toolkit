@@ -1,113 +1,14 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WoW Forever Toolkit — outils communautaires bilingues pour les joueurs de WoW Forever.">
-  <title>WoW Forever Toolkit</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="WoW Forever Toolkit accueil">
-      <span class="brand-mark">W</span>
-      <span>WoW Forever <b>Toolkit</b></span>
-    </a>
-    <div class="top-actions">
-      <span class="alpha">COMMUNITY PROJECT</span>
-      <button id="langToggle" class="lang-btn" type="button" aria-label="Change language">EN</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="eyebrow">LE COMPAGNON DES AVENTURIERS</p>
-        <h1 data-i18n="heroTitle">Préparez votre prochaine <em>aventure.</em></h1>
-        <p class="hero-text" data-i18n="heroText">Des outils communautaires pour planifier votre progression, organiser votre équipement et partager vos connaissances sur WoW Forever.</p>
-        <a class="primary-btn" href="#tools" data-i18n="explore">Explorer les outils <span>→</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="rune rune-one">✧</div><div class="rune rune-two">✦</div>
-        <div class="orb"><div class="orb-core"></div></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="art-caption">FOR THE ALLIANCE <span>✦</span> FOR THE HORDE</div>
-      </div>
-    </section>
-
-    <section class="status-strip">
-      <div><span class="status-dot"></span><span data-i18n="status">Prototype communautaire — première version</span></div>
-      <span data-i18n="dataNote">Données de jeu à vérifier avant publication</span>
-    </section>
-
-    <section id="tools" class="section">
-      <div class="section-heading">
-        <div><p class="eyebrow" data-i18n="toolbox">LA BOÎTE À OUTILS</p><h2 data-i18n="toolsTitle">Que voulez-vous préparer ?</h2></div>
-        <p data-i18n="toolsSub">Une première sélection d'outils. D'autres modules arriveront au fil des contributions.</p>
-      </div>
-      <div class="tool-grid">
-        <article class="tool-card featured">
-          <div class="card-icon">⚔</div><span class="card-tag" data-i18n="available">DISPONIBLE</span>
-          <h3 data-i18n="progressTitle">Suivi de progression</h3>
-          <p data-i18n="progressDesc">Gardez une trace de votre personnage, de votre niveau et de vos objectifs.</p>
-          <button class="text-btn" data-open="progress" data-i18n="openTool">Ouvrir l'outil →</button>
-        </article>
-        <article class="tool-card">
-          <div class="card-icon">❄</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span>
-          <h3 data-i18n="talentsTitle">Builds & talents</h3>
-          <p data-i18n="talentsDesc">Préparez vos spécialisations et partagez vos configurations.</p>
-          <a class="text-btn" href="talents.html">Ouvrir le calculateur →</a>
-        </article>
-        <article class="tool-card">
-          <div class="card-icon">🛡</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span>
-          <h3 data-i18n="bisTitle">Équipement BiS</h3>
-          <p data-i18n="bisDesc">Comparez les pièces et construisez vos listes par classe et niveau.</p>
-          <span class="muted" data-i18n="inPreparation">En préparation</span>
-        </article>
-        <article class="tool-card">
-          <div class="card-icon">🧭</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span>
-          <h3 data-i18n="xpTitle">Routes de progression</h3>
-          <p data-i18n="xpDesc">Trouvez des zones et objectifs adaptés à votre niveau.</p>
-          <span class="muted" data-i18n="inPreparation">En préparation</span>
-        </article>
-        <article class="tool-card">
-          <div class="card-icon">⚗</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span>
-          <h3 data-i18n="profTitle">Métiers & recettes</h3>
-          <p data-i18n="profDesc">Organisez vos recettes, composants et découvertes utiles.</p>
-          <span class="muted" data-i18n="inPreparation">En préparation</span>
-        </article>
-        <article class="tool-card">
-          <div class="card-icon">📚</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span>
-          <h3 data-i18n="dbTitle">Base de connaissances</h3>
-          <p data-i18n="dbDesc">Une ressource collaborative avec sources et historique des corrections.</p>
-          <span class="muted" data-i18n="inPreparation">En préparation</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="progress" class="section progress-section hidden">
-      <div class="section-heading">
-        <div><p class="eyebrow" data-i18n="character">VOTRE PERSONNAGE</p><h2 data-i18n="trackerTitle">Suivi de progression</h2></div>
-        <button id="closeProgress" class="close-btn" data-i18n="close">Fermer ×</button>
-      </div>
-      <form id="characterForm" class="tracker">
-        <label><span data-i18n="charName">Nom du personnage</span><input id="charName" maxlength="24" placeholder="Ex. Frosty" required></label>
-        <label><span data-i18n="class">Classe</span><select id="charClass"><option>Mage</option><option>Guerrier</option><option>Prêtre</option><option>Voleur</option><option>Chasseur</option><option>Démoniste</option><option>Druide</option><option>Paladin</option><option>Chaman</option></select></label>
-        <label><span data-i18n="faction">Faction</span><select id="faction"><option>Alliance</option><option>Horde</option></select></label>
-        <label><span data-i18n="level">Niveau</span><input id="level" type="number" min="1" max="60" value="1" required></label>
-        <button class="primary-btn save-btn" type="submit" data-i18n="save">Enregistrer le personnage</button>
-      </form>
-      <div id="savedCharacter" class="saved-character" aria-live="polite"></div>
-      <p class="privacy-note" data-i18n="localNote">Vos informations restent dans ce navigateur. Aucun compte n'est nécessaire pour cette version de démonstration.</p>
-    </section>
-
-    <section class="community">
-      <div><p class="eyebrow" data-i18n="builtTogether">CONSTRUIT ENSEMBLE</p><h2 data-i18n="communityTitle">Un projet fait par les joueurs, pour les joueurs.</h2><p data-i18n="communityText">Les informations doivent être vérifiables, les contributions ouvertes et les améliorations transparentes.</p></div>
-      <div class="community-mark">✦</div>
-    </section>
-  </main>
-
-  <footer><span>© 2026 WoW Forever Toolkit</span><span data-i18n="fanProject">Projet communautaire non officiel. Non affilié à Blizzard Entertainment.</span></footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="WoW Forever Toolkit — outils communautaires bilingues pour les joueurs de WoW Forever."><title>WoW Forever Toolkit</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><a class="brand" href="index.html" aria-label="WoW Forever Toolkit accueil"><span class="brand-mark">W</span><span>WoW Forever <b>Toolkit</b></span></a><div class="top-actions"><span class="alpha">COMMUNITY PROJECT</span><button id="langToggle" class="lang-btn" type="button" aria-label="Change language">EN</button></div></header>
+<main><section class="hero"><div class="hero-copy"><p class="eyebrow" data-i18n="eyebrow">LE COMPAGNON DES AVENTURIERS</p><h1 data-i18n="heroTitle">Préparez votre prochaine <em>aventure.</em></h1><p class="hero-text" data-i18n="heroText">Des outils communautaires pour planifier votre progression, organiser votre équipement et partager vos connaissances sur WoW Forever.</p><a class="primary-btn" href="#tools" data-i18n="explore">Explorer les outils <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="rune rune-one">✧</div><div class="rune rune-two">✦</div><div class="orb"><div class="orb-core"></div></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-caption">FOR THE ALLIANCE <span>✦</span> FOR THE HORDE</div></div></section>
+<section class="status-strip"><div><span class="status-dot"></span><span data-i18n="status">Prototype communautaire — première version</span></div><span data-i18n="dataNote">Données de jeu à vérifier avant publication</span></section>
+<section id="tools" class="section"><div class="section-heading"><div><p class="eyebrow" data-i18n="toolbox">LA BOÎTE À OUTILS</p><h2 data-i18n="toolsTitle">Que voulez-vous préparer ?</h2></div><p data-i18n="toolsSub">Une première sélection d'outils. D'autres modules arriveront au fil des contributions.</p></div>
+<div class="tool-grid"><article class="tool-card featured"><div class="card-icon">⚔</div><span class="card-tag" data-i18n="available">DISPONIBLE</span><h3 data-i18n="progressTitle">Suivi de progression</h3><p data-i18n="progressDesc">Gardez une trace de votre personnage, de votre niveau et de vos objectifs.</p><button class="text-btn" data-open="progress" data-i18n="openTool">Ouvrir l'outil →</button></article>
+<article class="tool-card featured"><div class="card-icon">❄</div><span class="card-tag" data-i18n="available">DISPONIBLE</span><h3 data-i18n="talentsTitle">Builds & talents</h3><p data-i18n="talentsDesc">Calculateur Mage Givre : talents, rangs, effets et partage de builds.</p><a class="text-btn" href="talents.html" data-i18n="openTalents">Ouvrir le calculateur →</a></article>
+<article class="tool-card featured"><div class="card-icon">🛡</div><span class="card-tag" data-i18n="available">DISPONIBLE</span><h3 data-i18n="bisTitle">Équipement BiS</h3><p data-i18n="bisDesc">Mage Givre niveau 45 : équipement optimisé, alternatives et sources.</p><a class="text-btn" href="bis.html" data-i18n="openBis">Ouvrir le guide →</a></article>
+<article class="tool-card"><div class="card-icon">🧭</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span><h3 data-i18n="xpTitle">Routes de progression</h3><p data-i18n="xpDesc">Trouvez des zones et objectifs adaptés à votre niveau.</p><span class="muted" data-i18n="inPreparation">En préparation</span></article>
+<article class="tool-card"><div class="card-icon">⚗</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span><h3 data-i18n="profTitle">Métiers & recettes</h3><p data-i18n="profDesc">Organisez vos recettes, composants et découvertes utiles.</p><span class="muted" data-i18n="inPreparation">En préparation</span></article>
+<article class="tool-card"><div class="card-icon">📚</div><span class="card-tag planned" data-i18n="planned">BIENTÔT</span><h3 data-i18n="dbTitle">Base de connaissances</h3><p data-i18n="dbDesc">Une ressource collaborative avec sources et historique des corrections.</p><span class="muted" data-i18n="inPreparation">En préparation</span></article></div></section>
+<section id="progress" class="section progress-section hidden"><div class="section-heading"><div><p class="eyebrow" data-i18n="character">VOTRE PERSONNAGE</p><h2 data-i18n="trackerTitle">Suivi de progression</h2></div><button id="closeProgress" class="close-btn" data-i18n="close">Fermer ×</button></div><form id="characterForm" class="tracker"><label><span data-i18n="charName">Nom du personnage</span><input id="charName" maxlength="24" placeholder="Ex. Frosty" required></label><label><span data-i18n="class">Classe</span><select id="charClass"><option>Mage</option><option>Guerrier</option><option>Prêtre</option><option>Voleur</option><option>Chasseur</option><option>Démoniste</option><option>Druide</option><option>Paladin</option><option>Chaman</option></select></label><label><span data-i18n="faction">Faction</span><select id="faction"><option>Alliance</option><option>Horde</option></select></label><label><span data-i18n="level">Niveau</span><input id="level" type="number" min="1" max="60" value="1" required></label><button class="primary-btn save-btn" type="submit" data-i18n="save">Enregistrer le personnage</button></form><div id="savedCharacter" class="saved-character" aria-live="polite"></div><p class="privacy-note" data-i18n="localNote">Vos informations restent dans ce navigateur. Aucun compte n'est nécessaire pour cette version de démonstration.</p></section>
+<section class="community"><div><p class="eyebrow" data-i18n="builtTogether">CONSTRUIT ENSEMBLE</p><h2 data-i18n="communityTitle">Un projet fait par les joueurs, pour les joueurs.</h2><p data-i18n="communityText">Les informations doivent être vérifiables, les contributions ouvertes et les améliorations transparentes.</p></div><div class="community-mark">✦</div></section></main><footer><span>© 2026 WoW Forever Toolkit</span><span data-i18n="fanProject">Projet communautaire non officiel. Non affilié à Blizzard Entertainment.</span></footer><script src="app.js"></script></body></html>
