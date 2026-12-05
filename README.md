@@ -31,3 +31,29 @@ Les sources d'équipement sont recoupées avec ForeverWoW.gg, WoWhead Forever et
 Les données du calculateur Frost doivent être vérifiées en jeu avant publication : les données du serveur peuvent évoluer. Les icônes sont chargées depuis Wowhead et nécessitent une connexion Internet.
 
 Le suivi de personnage est stocké localement dans le navigateur via `localStorage`.
+
+## v1.0 — Armurerie intégrée avec API Blizzard
+
+La page `armurerie.html` affiche désormais les données du personnage directement dans WoW Forever Toolkit. Elle utilise `worker.js`, une passerelle Cloudflare Worker qui conserve les identifiants Blizzard côté serveur.
+
+### Configuration nécessaire (à faire une seule fois)
+
+1. Crée une application sur https://develop.battle.net/access/clients. Choisis un nom, par exemple `WoW Forever Toolkit`. Aucun redirect URI n'est nécessaire pour le flux Client Credentials. Copie le Client ID et le Client Secret.
+2. Crée un compte gratuit Cloudflare sur https://dash.cloudflare.com/ si tu n'en as pas.
+3. Dans Cloudflare, ouvre **Workers & Pages** → **Create** → **Create Worker**. Donne-lui un nom, puis ouvre l'éditeur de code.
+4. Remplace le code d'exemple par le contenu complet de `worker.js`, puis clique **Deploy**.
+5. Dans les réglages du Worker, ouvre **Settings** → **Variables and Secrets**. Ajoute les deux secrets suivants (type Secret) :
+   - `BLIZZARD_CLIENT_ID` : le Client ID Blizzard
+   - `BLIZZARD_CLIENT_SECRET` : le Client Secret Blizzard
+   Enregistre et redéploie si Cloudflare le demande.
+6. Copie l'adresse publique du Worker, de la forme `https://nom-du-worker.nom-du-compte.workers.dev`.
+7. Ouvre l'armurerie de ton site, colle cette adresse dans « Adresse de ta passerelle Cloudflare », puis clique « Enregistrer ».
+8. Recherche le personnage par prénom, nom et région.
+
+### Sécurité et limites
+
+- Ne colle jamais le Client Secret dans GitHub, dans `armurerie.html`, ni dans un message public. Il doit rester dans les secrets Cloudflare.
+- Le Worker limite les appels CORS au site GitHub Pages `https://emyrailey-art.github.io`.
+- Les profils Forever publics apparaissent à partir du niveau 10 et après une déconnexion. Un profil peut être masqué par les réglages de confidentialité Battle.net.
+- L'API Forever est encore non documentée officiellement et certains endpoints ou champs peuvent changer.
+- Le visualiseur 3D est toujours intégré dans la page, mais la synchronisation automatique des objets de l'API vers le modèle 3D n'est pas encore implémentée. L'équipement et les statistiques sont, eux, affichés dans l'armurerie intégrée.
