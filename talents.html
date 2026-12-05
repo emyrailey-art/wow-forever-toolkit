@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de talents — WoW Forever Toolkit</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.talent-wrap{max-width:1100px;margin:0 auto;padding:34px 22px 70px}
+.talent-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.talent-top a{color:#d8b66d}.talent-panel{background:#171923;border:1px solid #37394a;border-radius:14px;padding:22px;margin-top:22px}
+.talent-stats{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.stat{background:#222535;border-radius:10px;padding:12px 16px;min-width:120px}
+.stat b{display:block;font-size:1.45rem;color:#e8c77d}
+.talent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.tier{background:#202331;border:1px solid #393d50;border-radius:10px;padding:13px}
+.tier h3{font-size:.95rem;color:#d9bd7a;margin:0 0 10px}
+.talent{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #383b4b}
+.talent:first-of-type{border-top:0}.talent small{display:block;color:#a8aabd;font-size:.75rem}
+.rank-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.rank-controls button,.action-btn{border:1px solid #6d624a;background:#2c2b30;color:#f5e5c4;border-radius:7px;padding:7px 10px}
+.rank-controls button:disabled{opacity:.3}.rank{min-width:32px;text-align:center;font-weight:700}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.action-btn.primary{background:#806331;border-color:#b08b4c}
+.notice{color:#e5c98d;font-size:.9rem;line-height:1.5}
+#shareOutput{width:100%;min-height:90px;background:#10121a;color:#eee;border:1px solid #44475a;border-radius:8px;padding:10px;margin-top:12px}
+.talent-name{font-weight:600}
+@media(max-width:600px){.talent-wrap{padding:24px 14px}.talent-panel{padding:15px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">W</span><span>WoW Forever <b>Toolkit</b></span></a><span class="alpha">MODULE EXPÉRIMENTAL</span></header>
+<main class="talent-wrap">
+<div class="talent-top"><div><p class="eyebrow">MAGE · GIVRE</p><h1>Calculateur de talents</h1><p class="hero-text">Construisez une répartition et partagez-la avec un lien.</p></div><a href="index.html">← Retour aux outils</a></div>
+<section class="talent-panel">
+<label for="buildName">Nom du build</label><input id="buildName" value="Mage givre" maxlength="40" style="display:block;width:100%;max-width:420px;padding:11px;margin-top:7px;border-radius:8px;background:#10121a;color:white;border:1px solid #44475a">
+<div class="talent-stats"><div class="stat"><b id="spent">0</b><span>Points dépensés</span></div><div class="stat"><b id="remaining">51</b><span>Points disponibles</span></div><div class="stat"><b id="level">60</b><span>Niveau simulé</span></div></div>
+<label for="levelSlider">Niveau du personnage : <strong id="levelLabel">60</strong></label><input id="levelSlider" type="range" min="10" max="60" value="60" style="display:block;width:100%;margin-top:10px">
+<div class="action-row"><button class="action-btn" id="reset">Réinitialiser</button><button class="action-btn primary" id="share">Créer le lien de partage</button></div>
+<div id="shareArea" hidden><textarea id="shareOutput" readonly></textarea><button class="action-btn" id="copy">Copier le lien</button></div>
+</section>
+<section class="talent-panel">
+<h2>Arbre Givre</h2>
+<p class="notice">Prototype : les règles de dépense et les prérequis sont actifs, mais la liste des talents ci-dessous est une base de travail non exhaustive. Vérifiez les noms, rangs et conditions sur WoW Forever avant de vous fier à un build. Les arbres Arcane et Feu seront ajoutés ensuite.</p>
+<div id="talentGrid" class="talent-grid"></div>
+</section>
+</main>
+<script src="talents.js"></script>
+</body></html>

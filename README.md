@@ -25,3 +25,7 @@ Issues and pull requests are welcome. Please include a source for factual game-d
 
 ## Disclaimer
 Unofficial fan-made community project. Not affiliated with or endorsed by Blizzard Entertainment.
+
+
+## Module expérimental — Calculateur de talents
+La page `talents.html` propose un prototype interactif de répartition de points pour le mage Givre, avec budget selon le niveau et lien de partage. La liste des talents est volontairement signalée comme non exhaustive et doit être vérifiée contre la version exacte de WoW Forever avant publication comme référence.
